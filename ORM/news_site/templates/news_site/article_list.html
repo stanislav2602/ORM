@@ -1,0 +1,37 @@
+{% extends 'news_site/base.html' %}
+
+{% block title %}Главная страница - Новостной сайт{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Будь в курсе событий</h1>
+
+{% if articles %}
+    {% for article in articles %}
+    <div class="card mb-4">
+        {% if article.image %}
+            <img src="{{ article.image.url }}" class="card-img-top" alt="{{ article.title }}" style="height: 300px; object-fit: cover;" onerror="this.style.display='none'">
+        {% endif %}
+        <div class="card-body">
+            <h2 class="card-title">{{ article.title }}</h2>
+            <p class="card-text">{{ article.text|truncatewords:30 }}</p>
+
+            <!-- Вывод тегов -->
+            <div class="mb-3">
+                {% for scope in article.scopes.all %}
+                    <span class="badge {% if scope.is_main %}bg-primary{% else %}bg-secondary{% endif %} me-1">
+                        {{ scope.tag.name }}
+                    </span>
+                {% endfor %}
+            </div>
+
+            <p class="text-muted">Опубликовано: {{ article.published_at|date:"d.m.Y H:i" }}</p>
+            <a href="{% url 'article_detail' article.pk %}" class="btn btn-primary">Читать далее</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">
+        Статей пока нет. <a href="/admin/">Добавьте статьи через админку</a>
+    </div>
+{% endif %}
+{% endblock %}

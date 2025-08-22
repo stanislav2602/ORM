@@ -1,0 +1,30 @@
+{% extends 'news_site/base.html' %}
+
+{% block title %}{{ article.title }} - Новостной сайт{% endblock %}
+
+{% block content %}
+<article>
+    {% if article.image %}
+    <img src="{{ article.image.url }}" class="img-fluid rounded mb-4" alt="{{ article.title }}">
+    {% endif %}
+
+    <h1>{{ article.title }}</h1>
+
+    <!-- Вывод тегов -->
+    <div class="mb-3">
+        {% for scope in article.scopes.all %}
+            <span class="badge {% if scope.is_main %}bg-primary{% else %}bg-secondary{% endif %} me-1">
+                {{ scope.tag.name }}
+            </span>
+        {% endfor %}
+    </div>
+
+    <p class="text-muted">Опубликовано: {{ article.published_at|date:"d.m.Y H:i" }}</p>
+
+    <div class="article-content">
+        {{ article.text|linebreaks }}
+    </div>
+
+    <a href="{% url 'article_list' %}" class="btn btn-secondary mt-4">← Назад к списку статей</a>
+</article>
+{% endblock %}

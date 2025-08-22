@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список учеников</title>
+    <style>
+        .student-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .teachers-list {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список учеников школы</h1>
+
+    {% for student in students %}
+    <div class="student-card">
+        <h2>{{ student.name }}</h2>
+        <p><strong>Группа:</strong> {{ student.group }}</p>
+
+        <p><strong>Учителя:</strong></p>
+        <ul class="teachers-list">
+            {% for teacher in student.teachers.all %}
+            <li>{{ teacher.name }} ({{ teacher.subject }})</li>
+            {% empty %}
+            <li>Нет учителей</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% empty %}
+    <p>Нет учеников в базе данных.</p>
+    {% endfor %}
+</body>
+</html>
